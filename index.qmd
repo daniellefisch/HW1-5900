@@ -1,0 +1,99 @@
+---
+title: "Overview"
+format: html
+---
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+analysis_data <- read_csv("../data/clean/analysis_data.csv")
+```
+
+------------------------------------------------------------------------
+
+# Project Overview
+
+This analysis examines the structure of the Northeast bachelor's admissions market across eight states:
+
+  Connecticut, Massachusetts, Maine, New Hampshire, New Jersey, New York, Rhode Island, and Vermont
+
+**The Central Question**
+
+How does admissions selectivity align with student composition, cost structure, and post-graduation outcomes?
+
+Rather than treating the Northeast as a uniform market, this project evaluates whether distinct admissions tiers correspond to measurable institutional differences.
+
+------------------------------------------------------------------------
+
+# Data Source and Scope
+
+The data are drawn from the U.S. Department of Education's College Scorecard institution-level dataset. This analysis focuses on: \* Bachelor's degree-granting institutions \* Eight Northeast states \* Institutions with non-missing admissions rate data
+
+After filtering and cleaning, the final dataset includes:
+
+```{r, echo=FALSE}
+nrow(analysis_data)
+```
+
+institutions.
+
+------------------------------------------------------------------------
+
+# Institutional Landscape Snapshot
+
+To contextualize the market:
+
+```{r, echo=FALSE}
+
+median_admit <- round(median(analysis_data$admission_rate, na.rm = TRUE) * 100, 1)
+highly_selective_pct <- round(
+  mean(analysis_data$admissions_tier == "Highly Selective") * 100, 1
+)
+
+cat(
+  paste0(
+    "- Median Admission Rate: **", median_admit, "%**\n", 
+    "- Share Classified as Highly Selective (<30% admit): **", highly_selective_pct, "%**"
+  )
+)
+```
+
+The Northeast bachelor's market is not uniformly elite; most institutions fall into broad access tiers.
+
+------------------------------------------------------------------------
+
+# Admissions Tier Framework
+
+To evaluate structural differences, institutions are grouped into four admissions tiers:
+
+-   **Highly Selective** (\<30% admitted)\
+-   **Selective** (30–60%)\
+-   **Broad Access** (60–80%)\
+-   **Open Access** (\>80%)
+
+This segmentation is the organizing framework for the analysis that follows!
+
+```{r, echo=FALSE}
+analysis_data %>%
+  count(admissions_tier) %>%
+  mutate(admissions_tier = fct_reorder(admissions_tier, n)) %>%
+  ggplot(aes(x = n, y = admissions_tier)) +
+  geom_col(fill = "#2C7FB8") +
+  labs(
+    title = "Distribution of Admissions Tiers",
+    x = "Number of Institutions",
+    y = NULL
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_line(color = "#E6E6E6"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", size = 16, color = "#4D4D4D"),
+    legend.position = "none"
+  )
+```
+
+The next sections will examine how these tiers align with graduation rates, earnings outcomes, access measures, and cost structures.
+
+------------------------------------------------------------------------

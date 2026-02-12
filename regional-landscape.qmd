@@ -1,0 +1,139 @@
+---
+title: "Regional Landscape"
+format: html
+---
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+analysis_data <- read_csv("../data/clean/analysis_data.csv")
+```
+
+------------------------------------------------------------------------
+
+# Introduction
+
+Before looking at outcomes or financial metrics, it's important to understand the structural composition of the Northeast bachelor's admissions market. This section looks at how admission rates are distributed across institutions and how tier composition varies geographically across the eight-state region.
+
+The goal here is to determine whether geographic differences shape the market, and whether institutional selectivity tiers serve as the dominant organizing structure.
+
+------------------------------------------------------------------------
+
+# Distribution of Admission Rates
+
+We start by looking at the overall distribution of institutional admission rates across the region. This gives us a baseline understanding of how selective the Northeast market truly is.
+
+```{r, echo=FALSE}
+ggplot(analysis_data, aes(x = admission_rate)) +
+  geom_histogram(
+    fill = "#2C7FB8",
+    color = "white",
+    bins = 20
+  ) +
+  labs(
+    title = "Admission Rates Vary Widely Across the Northeast",
+    x = "Admission Rate",
+    y = "Number of Institutions"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "#E6E6E6"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", size = 16, color = "#4D4D4D")
+  ) 
+
+```
+
+We can see that admission rates vary widely across institutions, ranging from highly selective schools admitting a small fraction of applicants to open access institutions admitting the majority. However, the distribution is skewed toward higher admission rates, indicating that most institutions operate in broad and open access groups.
+
+While the Northeast contains several nationally recognized selective institutions, they represent a minority within the broader bachelor's ecosystem. This imbalance is important to understanding the region's higher education landscape.
+
+------------------------------------------------------------------------
+
+# Tier Distribution by State
+
+To evaluate whether selectivity is geographically concentrated, we look at the proportion of institutions in each admissions tier within each state.
+
+```{r, echo=FALSE}
+analysis_data <- analysis_data %>%
+  mutate(
+    admissions_tier = factor(
+      admissions_tier,
+      levels = c(
+        "Highly Selective",
+        "Selective",
+        "Broad Access",
+        "Open Access"
+      )
+    )
+  )
+
+analysis_data %>%
+  count(state, admissions_tier) %>%
+  group_by(state) %>%
+  mutate(prop = n / sum(n)) %>%
+  ggplot(aes(x = prop, y = state, fill = admissions_tier)) +
+  geom_col(position = position_fill(reverse = TRUE)) +
+  scale_fill_manual(
+    name = "Admission Tier",
+    values = c(
+      "Open Access" = "#D0D0D0",
+      "Broad Access" = "#9ECAE1",
+      "Selective" = "#6BAED6",
+      "Highly Selective" = "#2C7FB8"
+    )
+  ) +
+  labs(
+    title = "Admissions Tier Composition Varies Across States",
+    x = "Proportion of Institutions",
+    y = NULL
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_line(color = "#E6E6E6"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", size = 16, color = "#4D4D4D"),
+    legend.position = "bottom"
+  )
+```
+
+Tier composition varies across states, though no state is exclusively defined by a single admissions segment. The most striking pattern is that open-access institutions make up the largest share in every state, often representing roughly half (or more) of the institutions shown. States differ in how the remaining share is divided between broad access, selective, and highly selective tiers.
+
+Across states, **highly selective institutions appear to be a relatively small slice**, with the main differences coming fro the balance between broad access vs. selective institutions. In other words, state level variation exists, but it is driven more by shifts within the middle tiers than by large concentrations of highly selective schools. This supports the idea that the Northeast market is broadly access oriented overall with selectivity concentrated in smaller segments across multiple states rather than dominated by any single state. 
+
+------------------------------------------------------------------------
+
+# Graduation Rates by State
+
+We next examine graduation rate distributions across states to see whether geographic variation aligns with differences in institutional performance. 
+
+```{r, echo=FALSE, warning=FALSE}
+ggplot(analysis_data, aes(x = state, y = graduation_rate)) +
+  geom_boxplot(fill = "#2C7FB8", alpha = 0.7) +
+  labs(
+    title = "Graduation Outcomes Differ Across States",
+    x = NULL,
+    y = "Graduation Rate"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "#E6E6E6"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", size = 16, color = "#4D4D4D")
+  )
+```
+
+Graduation outcomes differ across states, though variation within states often exceeds differences between states. States with higher concentrations of selective institutions tend to exhibit higher median graduation rates.
+
+However, the presence of substantial dispersion within states suggests that admissions tier may explain more variation in outcomes than geography alone. This reinforces the importance of institutional segmentation in understanding performance patterns.
+
+---
+
+# Overall Regional Implications
+
+Together, these findings suggest that the Northeast bachelor's landscape is structurally tiered but not geographically uniform. Certain states have higher concentrations of selective institutions, but broad-access institutions dominate the regional ecosystem.
+
+Geographic variation is present but secondary. The distribution of institutional selectivity appears to provide a stronger explanatory framework than state-level differences alone. The next section looks at whether this structural tiering aligns with measurable differences in graduation outcomes and long term earnings. 

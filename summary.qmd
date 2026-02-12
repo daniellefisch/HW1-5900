@@ -1,0 +1,107 @@
+---
+title: "Summary and Implications"
+format: html
+---
+
+# What Shapes Institutional Outcomes in the Northeast?
+
+This project began with a simple question: what differentiates colleges across the Northeast, and how do selectivity, access, cost, and acaemic inputs shape student outcomes?
+
+This analysis reveals that the Northeast higher education landscape is a system of differentiated institutional roles. Each admissions tier exhibits distinct strengths and structural challenges. Rather than comparing institutions to the entire region, performance must be interpreted relative to peer tiers. 
+
+
+# Highly Selective Institutions
+
+**Strengths**:
+
+* highest graduation and retention rates
+* strongest long term earnings outcomes
+* highest academic preparation (SAT)
+* strong brand positioning
+* earnings premium persists even after controlling for cost
+
+these institutions operate within a high performance ecosystem, and their outcomes are consistently strong across measures
+
+**Structural Realities**:
+
+* highest total cost
+* lower Pell enrollment relative to other tiers
+* more socioeconomically advantaged student body
+
+**Strategic Focus**:
+
+* expand socioeconomic access without diluting academic rigor
+* increase access for lower income students while maintaining strong completion outcomes
+
+# Selective Institutions
+
+**Strengths**:
+
+* strong graduation and earnings outcomes
+* competitive academic preparation
+* moderate cost relative to top tier
+
+these institutions sit in the middle of the performance spectrum and often balance access and outcomes
+
+**Structural Realities**:
+
+* more variation in outcomes than highly selective tier
+* earnings advantage narrows relative to cost
+
+**Strategic Focus**:
+
+* improve retention and completion margins
+* clarify return on investment, as cost is moderate and earnings are strong but not dominant so leaders should communicate value
+
+
+# Broad Access Institutions
+
+**Strengths**:
+
+* meaningful access for middle- and lower-income students
+* moderate cost
+* significant role in regional enrollment capacity
+
+**Structural Realities**:
+
+* lower average SAT
+* lower graduation rates
+* earnings gap relative to selective tiers
+
+modeling shows graduation differences are strongly tied to academic preparation and Pell share
+
+**Strategic Focus**:
+
+* invest in student support and completion initiatives
+* improve post-graduation labor alignment
+
+# Open Access Institutions
+
+**Strengths**:
+
+* highest accessibility
+* lowest cost
+* highest Pell enrollment
+* critical equity role
+
+these institutions carry the largest access mission
+
+**Structural Realities**:
+
+* lowest graduation rates
+* lower long term earnings
+* higher socioeconomic vulnerability in student body
+
+**Strategic Focus**:
+
+* retention and completion interventions
+* strengthen workforce pipelines
+
+
+# The Big Picture
+
+The system is stratified, but institutional outcomes are shaped by both admissions filtering and student composition. Each tier plays a distinct rol ein the regional ecosystem, but the results seem are not fixed in place. 
+
+The goal here is not to ask which tier is best, but rather what does success look like within each tier. Highly selective institutions should be evaluating themselves on access expansion and value-added impact. Selective institutions should strengthen differentiation. Broad and open access institutions should be supported in completion and economic pipeline efforts.
+
+Benchmarking against the full region obscures these realities, but benchmarking against peer tiers clarifies them.

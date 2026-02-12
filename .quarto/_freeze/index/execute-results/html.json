@@ -1,0 +1,17 @@
+{
+  "hash": "2e8aefd5306e5192a4c1914ea16c3642",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Overview\"\nformat: html\n---\n\n::: {.cell}\n\n:::\n\n\n\n\n------------------------------------------------------------------------\n\n# Project Overview\n\nThis analysis examines the structure of the Northeast bachelor's admissions market across eight states:\n\n  Connecticut, Massachusetts, Maine, New Hampshire, New Jersey, New York, Rhode Island, and Vermont\n\n**The Central Question**\n\nHow does admissions selectivity align with student composition, cost structure, and post-graduation outcomes?\n\nRather than treating the Northeast as a uniform market, this project evaluates whether distinct admissions tiers correspond to measurable institutional differences.\n\n------------------------------------------------------------------------\n\n# Data Source and Scope\n\nThe data are drawn from the U.S. Department of Education's College Scorecard institution-level dataset. This analysis focuses on: \\* Bachelor's degree-granting institutions \\* Eight Northeast states \\* Institutions with non-missing admissions rate data\n\nAfter filtering and cleaning, the final dataset includes:\n\n\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 318\n```\n\n\n:::\n:::\n\n\n\n\ninstitutions.\n\n------------------------------------------------------------------------\n\n# Institutional Landscape Snapshot\n\nTo contextualize the market:\n\n\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stdout}\n\n```\n- Median Admission Rate: **75.6%**\n- Share Classified as Highly Selective (<30% admit): **11.6%**\n```\n\n\n:::\n:::\n\n\n\n\nThe Northeast bachelor's market is not uniformly elite; most institutions fall into broad access tiers.\n\n------------------------------------------------------------------------\n\n# Admissions Tier Framework\n\nTo evaluate structural differences, institutions are grouped into four admissions tiers:\n\n-   **Highly Selective** (\\<30% admitted)\\\n-   **Selective** (30–60%)\\\n-   **Broad Access** (60–80%)\\\n-   **Open Access** (\\>80%)\n\nThis segmentation is the organizing framework for the analysis that follows!\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](index_files/figure-html/unnamed-chunk-4-1.png){width=672}\n:::\n:::\n\n\n\n\nThe next sections will examine how these tiers align with graduation rates, earnings outcomes, access measures, and cost structures.\n\n------------------------------------------------------------------------\n",
+    "supporting": [
+      "index_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

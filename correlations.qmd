@@ -1,0 +1,160 @@
+---
+title: "Correlations and Modeling"
+format: html
+---
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+analysis_data <- read_csv("../data/clean/analysis_data.csv")
+```
+
+------------------------------------------------------------------------
+
+# Introduction
+
+The previous sections examined relationships individually: selectivity and cost, selectivity and earnings, selectivity and academic inputs. In this section, we step back and analyze how these variables move together more systematically. Using correlation analysis and simple modeling, we identify which factors are most strongly associated with institutional outcomes across the Northeast.
+
+------------------------------------------------------------------------
+
+# Correlation Matrix
+
+Rather than evaluating relationships one at a time, the correlation matrix allows us to see how institutional characteristics move together across the system.
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+library(corrplot)
+
+cor_vars <- analysis_data %>%
+  select(
+    admission_rate,
+    graduation_rate,
+    retention_rate,
+    median_earnings_10yr,
+    total_cost,
+    median_debt,
+    avg_sat,
+    pell_share,
+    share_white
+  ) %>%
+  rename(
+    "Admission Rate" = admission_rate,
+    "Graduation Rate" = graduation_rate,
+    "Retention Rate" = retention_rate,
+    "Median Earnings (10 Years)" = median_earnings_10yr,
+    "Total Annual Cost" = total_cost,
+    "Median Student Debt" = median_debt,
+    "Average SAT Score" = avg_sat,
+    "Pell Grant Share" = pell_share,
+    "White Student Share" = share_white
+  ) %>%
+  na.omit()
+
+cor_matrix <- cor(cor_vars)
+
+corrplot(
+  cor_matrix,
+  method = "color",
+  type = "upper",
+  col = colorRampPalette(c("#D3D3D3", "#2C6BAA"))(200),
+  tl.col = "black",
+  tl.cex = 0.8
+)
+```
+
+Here, we see several strong relationships emerge:
+
+-   admission rate is strongly negatively correlated with SAT scores
+-   admission rate is negatively correlated with graduation rate and earnings
+-   SAT scores are positively correlated with graduation rate and earnings
+-   Pell share tends to move in the opposite direction of SAT and earnings
+
+This reinforces a structural pattern: selectivity, academic preparation, and long term outcomes cluster together.
+
+------------------------------------------------------------------------
+
+# Model: Predicting Long-Term Earnings
+
+Here we want to examine predictors of long term earnings outcomes.
+
+```{r, echo=FALSE, warnings=FALSE}
+
+model_earn <- lm(
+  median_earnings_10yr ~ admission_rate + avg_sat + total_cost,
+  data = analysis_data
+)
+```
+
+### Regression Results: Predicting Median Earnings (10 Years After Entry)
+
+| Predictor        | Effect Interpretation                              | Estimate | p-value | Significant? |
+|------------------|---------------------------------------------------|----------|---------|--------------|
+| Admission Rate   | +10 percentage point increase                     | –$1,672  | 0.023   | Yes |
+| Average SAT      | +100 point increase                               | +$3,917  | 0.009   | Yes |
+| Total Cost       | +$10,000 increase                                 | +$580    | 0.351   | No |
+
+**Model Fit**
+- R² = 0.37  
+- Adjusted R² = 0.36  
+- Overall model p-value < 0.001  
+- N ≈ 190 institutions
+
+Here we see that about 36-37% of the variation in long-term earnings is explained by admission rate, SAT, and cost.
+
+Key findings from this model are that: \* lower admission rates are significantly associated with higher median earnings \* higher average SAT scores strongly predict higher earnings \* total cost doesn't independently predict earnings once selectivity and SAT are included
+
+We see that earnings appears more closely tied to selectivity and academic profile than to the cost alone.
+
+------------------------------------------------------------------------
+
+# Model: Predicting Graduation Rate
+
+Here we want to see which variables are most strongly associated with completion. We estimate a simple linear model predicting graduation rates using selectivity, academic preparation (SAT), and socioeconomic composition (pell share).
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+
+model_grad <- lm(
+  graduation_rate ~ admission_rate + avg_sat + pell_share,
+  data = analysis_data
+)
+
+```
+
+### Regression Results: Predicting Graduation Rate
+
+| Predictor        | Effect Interpretation                              | Estimate | p-value | Significant? |
+|------------------|---------------------------------------------------|----------|---------|--------------|
+| Admission Rate   | +10 percentage point increase                     | –0.8 percentage points | 0.021 | Yes |
+| Average SAT      | +100 point increase                               | +5.6 percentage points | <0.001 | Yes |
+| Pell Share       | +10 percentage point increase                     | –4.4 percentage points | <0.001 | Yes |
+
+**Model Fit**
+- R² = 0.82  
+- Adjusted R² = 0.81  
+- Overall model p-value < 0.001  
+- N ≈ 191 institutions
+
+
+Here we see that over 81% of variation in graduation rates is explained by admission rate, SAT, and Pell share.
+
+A 1.0 increase in admission rate (0 to 100%) is associated with an 8 percentage point decrease in graduation rate.
+
+A 100 point SAT increase increases the graduation percentage by 5.6%.
+
+A 10 percentage point increase in Pell share correlates with a 4.4 percentage point lower graduation rate.
+
+This tells the story that graduation outcomes are driven more by who institutions enroll than simply how selective they are.
+
+------------------------------------------------------------------------
+
+# Synthesis
+
+This page goes beyond visual associations and tests whether the patterns observed across prior sections hold under multivariate analysis. We model outcomes directly to assess which institutional characteristics remain predictive once others are considered.
+
+The correlation reveals three clear clusters. First, graduation rate, retention rate, median earnings, and average SAT are strongly positively correlated, suggetsing that academic preparation and institutional performance measures move together. Second, admission rate is negatively correlated with graduation, retention, earnings, and SAT, reinforcing the descriptive finding that more selective institutions tend to report stronger outcomes. Third, Pell share is negatively associated with graduation, SAT, and earnings, indicating that student socioeconomic composition is structurally related to measured institutional outcomes. However, correlations don't distinguish between overlapping effects. To isolate these relationships we estimate two regression models.
+
+The first model predicts median earnings 10 years after entry using admission rate, average SAT, and total cost. The resulsts show that both admission rate and SAT remain statistically significant predictors of earnings, while total cost does not. This suggests that higher earnings at selective institutions are more closely associated with student academic preparation and selectivity than with the total cost alone. The model explains roughly 37% of the variation in earnings, which is meaningful but clearly leaves room for other factors.
+
+The second model predicts grauation rate using admission rate, average SAT, and Pell share. This model explains over 80% of the variation in graduation outcomes, indicating a much tigher structural relationship. Average SAT and Pell share are especially strong predictors, while admission rate remains significant but comparatively smaller in magnitude. this suggests that graduation gaps across institutions reflect selectivity and also differences in academic preparation and socioeconomic composition.
+
+Importantly, these models do not imply causation. Higher SAT scores do not “cause” earnings in isolation, and Pell share does not inherently reduce graduation rates. These variables capture institutional and student characteristics that shape measured outcomes. The modeling results therefore contextualize earlier descriptive findings, showing that selectivity, composition, and preparation jointly structure institutional performance.
+
+In summary, the evidence suggests that outcomes in higher education reflect layered dynamics: admissions selectivity, student preparation, and socioeconomic composition interact to shape graduation rates and long term earnings. Cost alone does not explain return, and institutional tiers reflect deeper structural differences beyond branding or price.

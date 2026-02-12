@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Northeast Bachelor's Admissions Landscape"
+  navbar:
+    left:
+      - text: "Overview"
+        file: index.qmd
+      - text: "Regional Landscape"
+        file: regional-landscape.qmd
+      - text: "Outcomes and Selectivity"
+        file: outcomes.qmd
+      - text: "Access and Composition"
+        file: access.qmd
+      - text: "Cost and ROI"
+        file: cost-roi.qmd
+      - text: "Academic Inputs"
+        file: academic-inputs.qmd
+      - text: "Correlation and Modeling"
+        file: correlations.qmd
+      - text: "Summary and Implications"
+        file: summary.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    code-fold: true
+    smooth-scroll: true
+
+
+

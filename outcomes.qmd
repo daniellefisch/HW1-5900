@@ -1,0 +1,121 @@
+---
+title: "Outcomes and Selectivity"
+format: html
+---
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+analysis_data <- read_csv("../data/clean/analysis_data.csv")
+```
+
+---
+
+# Introduction
+
+Admissions rate is often interpreted as a proxy for institutional selectivity. This section looks at whether selectivity aligns with measurable differences in student outcomes, focusing on graduation rates and median earnings ten years after entry.
+
+The key question:
+
+**Does lower admission rate correspond to stronger student outcomes?**
+
+---
+
+# Retention Rate and Admission Rate
+
+Student retention is one of the earliest measurable indicators of institutional performance. Graduation and earnings reflect long term outcomes, and retention captures whether students persist beyond their first year. To understan how selectivity relates to early student success, the plot here looks at the relationship between admission rate and first year retention rate across institutions in the Northeast. 
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = admission_rate, y = retention_rate)) +
+  geom_point(color = "#2C7FB8", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "#4D4D4D", linewidth = 1) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  labs(
+    title = "More Selective Institutions Tend to Retain\nStudents at Higher Rates",
+    x = "Admission Rate",
+    y = "Retention Rate"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_line(color = "#4D4D4D"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", size = 16, color = "#4D4D4D")
+  )
+```
+
+The relationship is clearly negative: institutions with lower admission rates (more selective) tend to report higher retention rates. Highly selective institutions cluster near the top of the chart, often retaining 95-100% of first year students. As admission rates increase, retention becomes more dispersed and generally lower, with many broad access and open access institutions clustering between 70-80%.
+
+Importantly, the spread widens as admission rates approach 1.0. This suggests that while selectivity is associated with retention, it is not determinative, and we see some less selective institutions still retain students at relatively high rates. At the same time, there are several extreme low retention outliers among high admission institutions, highlighting substantial institutional variability in early student persistence.
+
+---
+
+
+# Graduation Rate and Admission Rate
+
+
+First, we look at whether institutions that admit a smaller share of applicants exhibit higher graduation rates.
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = admission_rate, y = graduation_rate)) +
+  geom_point(color = "#2C7FB8", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "#4D4D4D", linewidth = 1) +
+  labs(
+    title = "Graduation Rates Decline as Admission Rates Increase",
+    x = "Admission Rate",
+    y = "Graduation Rate"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid = element_blank(),   # removes all gridlines
+    axis.line = element_line(color = "#4D4D4D"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", size = 16, color = "#4D4D4D")
+  )
+```
+
+The relationship between admission rate and graduation rate is clearly negative: institutions admitting a smaller portion of applicants tend to report higher graduation outcomes. While variability exists within tiers, the overall trend suggests that institutional selectivity is strongly aligned with student completion performance.
+
+Notably, the pattern appears gradual and not segmented, indicating that graduation outcome shifts progressively along the selectivity spectrum.
+
+---
+
+# Median Earnings and Admission Rate
+
+Next, we evaluate whether this structural relationship extends beyond completion to long-term economic outcomes.
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = admission_rate, y = median_earnings_10yr)) +
+  geom_point(color = "#2C7FB8", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "#4D4D4D", linewidth = 1) +
+  labs(
+    title = "More Selective Institutions Also Report Higher\nLong-Term Earnings",
+    x = "Admission Rate",
+    y = "Median Earnings (10 Years After Entry)"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_line(color = "#4D4D4D"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", size = 16, color = "#4D4D4D")
+  ) +
+  scale_y_continuous(labels = scales::label_dollar())
+```
+
+A similar negative relationship emerges between admission rate and median earnings ten years after entry. Institutions with lower admission rates tend to report stronger economic outcomes for graduates.
+
+Although earnings are influenced by multiple institutional and regional factors, the alignment between selectivity and long term outcomes reinforces the structural significance of admissions tiering within the Northeast bachelor's market.
+
+---
+
+# Synthesis
+
+Taken together, the retention, graduation, and earnings analyses reveal a consistent structural pattern across institutions in the Northeast.
+
+First, more selective institutions tend to retain students at higher rates during the critical first year. Second, they generally report stronger graduation outcomes. Third, they are associated with higher median earnings ten years after entry. These relationships suggest that selectivity is correlated with persistence, completion, and economic return.
+
+However, it is important to interpret these relationships carefully. The patterns do not imply causation. Selectivity may reflect underlying student preparation, institutional resources, or peer effects rather than institutional quality by itself. Also, variability within high admission institutions indicates that institutional practices can meaningfully influence student outcomes even outside elite tiers.
+
+For decision makers, this highlights a central tension: increasing access and maintaining strong outcomes are not automatically aligned. Institutions that serve broader student populations may require targeted retention strategies, academic support systems, and financial resources to achieve comparable performance metrics.
+
+Overall, the evidence suggests that admission selectivity functions as a structural organizing variable in the regional higher education landscape, and it is one that aligns closely with early persistence and long term economic outcomes, but does not fully determine them. 

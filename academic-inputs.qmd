@@ -1,0 +1,108 @@
+---
+title: "Academic Inputs"
+format: html
+---
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+analysis_data <- read_csv("../data/clean/analysis_data.csv")
+```
+
+---
+
+# Introduction
+
+Admissions selectivity signals the academic profile of incoming students. In this section, we look at whether more selective institutions enroll students with stronger academic preparation and how those inputs align with institutional outcomes.
+
+
+---
+
+# SAT vs Admission Rate
+
+Here we want to see if academic preparation varies systematically with selectivity. If selectivity reflects academic rigor, we would expect institutions with lower admission rates to enroll students with higher SAT scores.
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = admission_rate, y = avg_sat)) +
+  geom_point(color = "#2C6BAA", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "More Selective Institutions Enroll Students with\nHigher SAT Scores",
+    x = "Admission Rate",
+    y = "Average SAT Score"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.title = element_text(face = "bold", size = 16)
+  )
+```
+
+The relationship here is strong and clearly negative. As admission rates decrease, average SAT scores increase substantially. Highly selective institutions cluster at the top of the SAT distribution, while open access institutions report considerably lower average scores.
+
+This suggests that selectivity meaningfully reflects differences in academic preparation.
+
+---
+
+# SAT by Admissions Tier
+
+To clarify how academic preparation differs across institutional positioning, we compare SAT distributions by admissions tier.
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+analysis_data$admissions_tier <- factor(
+  analysis_data$admissions_tier,
+  levels = c("Highly Selective", "Selective", "Broad Access", "Open Access")
+)
+
+ggplot(analysis_data, aes(x = admissions_tier, y = avg_sat)) +
+  geom_boxplot(fill = "#2C6BAA", alpha = 0.7) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "Academic Preparation Differs Across Admissions Tiers",
+    x = "Admission Tier",
+    y = "Average SAT Score"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.title = element_text(face = "bold", size = 16)
+  )
+```
+
+The tier gradient is very clear. Highly selective institutions report the highest median SAT scores, followed by selective institutions. Broad access and open access institutions show substantially lower medians. 
+While there is overlap within tiers, the separation between highly selective and open access institutions is pronounced. 
+
+---
+
+# SAT vs Graduation Rate
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = avg_sat, y = graduation_rate)) +
+  geom_point(color = "#2C6BAA", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  labs(
+    title = "Higher Academic Preparation Aligns with\nHigher Graduation Rates",
+    x = "Average SAT Score",
+    y = "Graduation Rate"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.title = element_text(face = "bold", size = 16)
+  )
+```
+
+Institutions enrolling students with higher average SAT scores tend to report higher graduation rates. This suggests that academic preparation is strongly linked to completion outcomes, reinforcing the interconnected structure of selectivity, inputs, and performance. 
+
+---
+
+# Synthesis
+
+Academic preparation varies sharply across the Northeast institutional landscape.
+
+More selective institutions enroll students with substantially higher SAT scores, and those aademic inputs align with stronger graduation outcomes. Tier segmentation mirrors academic readiness in a consistent way. 
+
+This suggests that instead of just being a branding category, selectivity reflects meaningful differences in incoming student preparation. These input differences likely contribute to the outcome differences observed earlier in the analysis.
+
+For institutional leaders, this highlights the question **to what extent are outcomes driven by institutional value-added versus incoming academic profile?** Understanding this distinction is very important when evaluating performance relative to peers. 
+

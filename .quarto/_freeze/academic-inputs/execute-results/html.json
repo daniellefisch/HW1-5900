@@ -1,0 +1,17 @@
+{
+  "hash": "7f72ab6fbf05fb67dd30e17ca91b0006",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Academic Inputs\"\nformat: html\n---\n\n::: {.cell}\n\n:::\n\n\n\n\n---\n\n# Introduction\n\nAdmissions selectivity signals the academic profile of incoming students. In this section, we look at whether more selective institutions enroll students with stronger academic preparation and how those inputs align with institutional outcomes.\n\n\n---\n\n# SAT vs Admission Rate\n\nHere we want to see if academic preparation varies systematically with selectivity. If selectivity reflects academic rigor, we would expect institutions with lower admission rates to enroll students with higher SAT scores.\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](academic-inputs_files/figure-html/unnamed-chunk-2-1.png){width=672}\n:::\n:::\n\n\n\n\nThe relationship here is strong and clearly negative. As admission rates decrease, average SAT scores increase substantially. Highly selective institutions cluster at the top of the SAT distribution, while open access institutions report considerably lower average scores.\n\nThis suggests that selectivity meaningfully reflects differences in academic preparation.\n\n---\n\n# SAT by Admissions Tier\n\nTo clarify how academic preparation differs across institutional positioning, we compare SAT distributions by admissions tier.\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](academic-inputs_files/figure-html/unnamed-chunk-3-1.png){width=672}\n:::\n:::\n\n\n\n\nThe tier gradient is very clear. Highly selective institutions report the highest median SAT scores, followed by selective institutions. Broad access and open access institutions show substantially lower medians. \nWhile there is overlap within tiers, the separation between highly selective and open access institutions is pronounced. \n\n---\n\n# SAT vs Graduation Rate\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](academic-inputs_files/figure-html/unnamed-chunk-4-1.png){width=672}\n:::\n:::\n\n\n\n\nInstitutions enrolling students with higher average SAT scores tend to report higher graduation rates. This suggests that academic preparation is strongly linked to completion outcomes, reinforcing the interconnected structure of selectivity, inputs, and performance. \n\n---\n\n# Synthesis\n\nAcademic preparation varies sharply across the Northeast institutional landscape.\n\nMore selective institutions enroll students with substantially higher SAT scores, and those aademic inputs align with stronger graduation outcomes. Tier segmentation mirrors academic readiness in a consistent way. \n\nThis suggests that instead of just being a branding category, selectivity reflects meaningful differences in incoming student preparation. These input differences likely contribute to the outcome differences observed earlier in the analysis.\n\nFor institutional leaders, this highlights the question **to what extent are outcomes driven by institutional value-added versus incoming academic profile?** Understanding this distinction is very important when evaluating performance relative to peers. \n\n",
+    "supporting": [
+      "academic-inputs_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

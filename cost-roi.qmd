@@ -1,0 +1,143 @@
+---
+title: "Cost and ROI"
+format: html
+---
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+analysis_data <- read_csv("../data/clean/analysis_data.csv")
+```
+
+---
+
+# Introduction
+
+Institutional cost is a central component of student decision making and institutional positioning. While selectivity and outcomes vary across the Northeast, tuition levels may also differ systematically across tiers. This section examines how selectivity, price, debt, and earnings interact across bachelor's institutions in the Northeast.
+
+---
+
+# Total Cost vs Admission Rate
+
+We start with looking at whether tuition levels differ across the selectivity spectrum. 
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = admission_rate, y = total_cost)) +
+  geom_point(color = "#2C6DB2", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 1) +
+  labs(
+    title = "Total Cost Declines as Admission Rates Increase",
+    x = "Admission Rate",
+    y = "Total Annual Cost ($)"
+  ) +
+  scale_y_continuous(labels = scales::comma) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+Here, the pattern is clear and strong. Institutions with lower admission rates, meaning more selective schools, cluster tightly at the highest total annual costs. As admission rates increase, total cost generally declines. Open access and broad access institutions are concentrated at lower price points.
+
+This suggests that selectivity and price are closely linked across the Northeast. The cost gap between highly selective and open access institutions is substantial, reinforcing the structural differences in institutional positioning and market strategy.
+
+---
+
+# Median Debt vs Admission Rate
+
+While selective institutions charge more, a key question remaining is: Do students at those institutions borrow proportionally more?
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = admission_rate, y = median_debt)) +
+  geom_point(color = "#2C6DB2", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 1) +
+  labs(
+    title = "Debt Levels Are Not Strongly Tied to Selectivity",
+    x = "Admission Rate",
+    y = "Median Student Debt ($)"
+  ) +
+  scale_y_continuous(labels = scales::comma) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+The relationship between admission rate and median student debt is much weaker than that between admission rate and cost. Although there is a slight upward trend, debt levels are broadly dispersed across the spectrum of selectivity. This indicates that higher sticker prices at selective institutions do not automatically translate into dramatically higher borrowing. Financial aid, family income differences, and institutional funding models likely play a large role. 
+
+---
+
+# Earnings vs Total Cost
+
+Now, we want to explore our next question: If institutions charge more, do students ultimately see higher long-term returns?
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = total_cost, y = median_earnings_10yr)) +
+  geom_point(color = "#2C6DB2", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 1) +
+  labs(
+    title = "Higher-Cost Institutions Often Report Higher Earnings",
+    x = "Total Annual Cost ($)",
+    y = "Median Earnings 10 Years After Entry ($)"
+  ) +
+  scale_x_continuous(labels = scales::comma) +
+  scale_y_continuous(labels = scales::comma) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+There is a clear positive relationship between total annual cost and median earnings ten years after entry. Institutions with higher price points tend to report higher long term earnings outcomes. 
+This doesn't imply that cost causes earnings. Institutional characteristics, student demographics, and acadeic rigor likely play major roles. But the alignment between cost and earnings suggests that the market may reward institutional selectivity and positioning. In other words, higher cost institutions often operate within higher earnings ecosystems.
+
+---
+
+# Earnings by Admission Tier
+
+To better understand how earnings align with institutional positioning, we examine long term earnings across admissions tiers.
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+analysis_data$admissions_tier <- factor(
+  analysis_data$admissions_tier,
+  levels = c("Highly Selective", "Selective", "Broad Access", "Open Access")
+)
+
+ggplot(analysis_data, aes(x = admissions_tier, y = median_earnings_10yr)) +
+  geom_boxplot(fill = "#2C6DB2", alpha = 0.7) +
+  labs(
+    title = "Long-Term Earnings Differ Across Admission Tiers",
+    x = "Admission Tier",
+    y = "Median Earnings 10 Years After Entry ($)"
+  ) +
+  scale_y_continuous(labels = scales::comma) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+The tier segmentation reveals a clear gradient: highly selective institutions report the highest median earnings, selective institutions follow, broad access institutions are lower, and open access institutions report the lowest median earnings. 
+
+The differences in medians are meaningful and consistent. While there is variation within each tier, the overall pattern reinforces the idea that selectivity aligns strongly with long term earnings outcomes. This suggests that institutional tier is not merely a branding category, but it is associated with measurable economic differences. 
+
+---
+
+# Synthesis
+
+Across the Northeast, selectivity, cost, and long term earnings are tightly connected. However, student debt tells a more nuanced story.
+
+More selective institutions charge substantially higher total annual costs. At the same time, those institutions report higher median earnings ten years after entry, reinforcing a potential return to selectivity dynamic.
+
+However, student debt does not increase proportionally with selectivity. While highly selective institutions are more expensive, their graduates do not uniformly carry dramatically higher debt burdens. This suggests that pricing, aid structures, and student composition interact in complex ways. 
+Taken all together:
+* selectivity is strongly associated with price
+* selectivity is strongly associated with earnings
+* debt is less tightly tied to selectivity than expected
+
+
+

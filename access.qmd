@@ -1,0 +1,118 @@
+---
+title: "Access and Composition"
+format: html
+---
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+library(tidyverse)
+analysis_data <- read_csv("../data/clean/analysis_data.csv")
+```
+
+---
+
+# Introduction
+
+Admissions selectivity, along with shaping academic outcomes, influences who institutions serve. Across the Northeast, institutions vary meaningfully in the socioeconomic and demographic composition of their student bodies. This section examines how access differs across the selectivity spectrum, focusing on Pell Grant enrollment (a proxy for low-income access) and representation of underrepresented minority (URM) students. Racial distribution is measured simply as white vs non-white. Together, these help contextualize performance metrics within institutional and student composition.
+
+---
+
+# Admission Rate vs Pell Grant Enrollment
+
+Pell Grant recipients represents students from lower-income backgrounds. If selectivity influences access, we would expect to see differences in Pell enrollment across the admissions spectrum
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = admission_rate, y = pell_share)) +
+  geom_point(color = "#2C7FB8", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "#4D4D4D", linewidth = 1) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  labs(
+    title = "Institutions with Higher Admission Rates Enroll Larger\nShares of Pell Recipients",
+    x = "Admission Rate",
+    y = "Pell Grant Recipients (%)"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_line(color = "#4D4D4D"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", color = "#4D4D4D")
+  )
+```
+
+The relationship between admission rate and Pell enrollment is visibly positive and fairly strong. Institutions with lower admissions rates tend to enroll smaller shared of Pell-eligible students, while institutions with higher admission rates enroll substantially larger proportions. 
+
+Importantly, the variability increases at higher admission rates, which suggests that while access oriented institutions often serve more low income students, there is heterogeneity within that group. The socioeconomic gradient across selectivity tiers is clear but not uniform. 
+
+---
+
+# Admission Rate vs Underrepresented Minority Enrollment
+
+Access is not only socioeconomic. Racial and ethnic representation is also central to institutional mission and equity strategy. To evaluate racial composition across the selectivity spectrum, we examine how the share of white students varies with admission rate. 
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+ggplot(analysis_data, aes(x = admission_rate, y = share_white)) +
+  geom_point(color = "#2C7FB8", alpha = 0.6) +
+  geom_smooth(method = "lm", se = FALSE, color = "#4D4D4D", linewidth = 1) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  labs(
+    title = "Racial Composition Shifts Across the\nSelectivity Spectrum",
+    x = "Admission Rate",
+    y = "White Student Share (%)"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_line(color = "#4D4D4D"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", color = "#4D4D4D")
+  )
+```
+
+Unlike the Pell pattern, racial composition does not display a strong linear relationship with admission rate. The trendline slopes slightly upward, suggesting that institutions with higher admission rates may enroll somewhat higher shares of white students on average.
+
+However, the dispersion is substantial across the entire spectrum. Institutions at nearly every admission rate show wide variation in racial composition. This indicates that selectivity alone doesn't strongly determine racial distribution. 
+
+---
+
+# Race by Admissions Tier
+
+To clarify the structural differences, and if there are any, we compare racial composition across admissions tiers directly. 
+
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+analysis_data$admissions_tier <- factor(
+  analysis_data$admissions_tier,
+  levels = c("Highly Selective", "Selective", "Broad Access", "Open Access")
+)
+
+ggplot(analysis_data, aes(x = admissions_tier, y = share_white)) +
+  geom_boxplot(fill = "#2C7FB8", alpha = 0.7) +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  labs(
+    title = "Racial Composition Differs Across Admissions Tiers",
+    x = "Admission Tier",
+    y = "White Student Share (%)"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_line(color = "#4D4D4D"),
+    axis.text = element_text(color = "#4D4D4D"),
+    plot.title = element_text(face = "bold", color = "#4D4D4D")
+  )
+```
+
+Tier-level comparison reinforces the moderate upward shift in white student share across less selective tiers. Median white enrollment increases from highly selective to open-access institutions. 
+
+However, the overlap between tiers is considerable. Every admissions tier includes institutions with both relatively high adn relatively low white enrollment. This suggests that while there is a directional pattern, racial composition is not rigidly stratified by selectivity. 
+
+---
+
+# Synthesis
+
+This analysis reveals two distinct patterns. Socioeconomic representation, measured through Pell enrollment, aligns strongly with admissions selectivity. INstitutions with higher admission rates consistently enroll larger shares of low income students.
+
+Racial composition, by contrast, shows a more moderate and variable relationship with selectivity. While less selective institutions tend to have somewhat higher white enrollment on average, the dispersion across all tiers suggests that racial composition is shaped by factors beynod admissions rate alone.
+
+Taken together, these findings indicate that socioeconomic stratification across tiers is more pronounced than racial stratification. Selectivity appears tightly linked to income composition, but only loosely associatd with racial distribution. 
+
